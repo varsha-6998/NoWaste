@@ -183,6 +183,44 @@
         </div>
     </section>
 
+    <!-- Add this to your index.html before the footer -->
+<section class="in-need-section">
+    <div class="donate-container">
+        <h2>Food Available For Those In Need</h2>
+        <div class="food-cards" id="foodCardsContainer">
+            <!-- Food cards will be inserted here by JavaScript -->
+        </div>
+    </div>
+</section>
+<script>// Display food donations on the home page
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('foodCardsContainer');
+    const foodItems = JSON.parse(localStorage.getItem('foodItems')) || [];
+    
+    if (foodItems.length === 0) {
+        container.innerHTML = '<p>No food donations available at the moment. Check back later or consider donating!</p>';
+        return;
+    }
+    
+    foodItems.forEach(item => {
+        container.innerHTML += `
+            <div class="food-card" data-id="${item.id}">
+                <img src="${item.image}" alt="${item.type}">
+                <div class="food-card-content">
+                    <h3>${item.type}</h3>
+                    <p>${item.description}</p>
+                    <p class="quantity">Quantity: ${item.quantity}</p>
+                    <p class="expiry">Use by: ${new Date(item.useBy).toLocaleDateString()}</p>
+                    <p class="address">${item.address}</p>
+                    <button class="btn btn-donate" style="width:100%;margin-top:1rem;">
+                        I Can Pick This Up
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+});</script>
+
     <footer>
         <p>&copy; 2023 NoWaste. All rights reserved.</p>
     </footer>
