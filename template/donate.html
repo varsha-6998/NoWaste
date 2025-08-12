@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Donate Food</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <nav>
+    <ul class="navbar">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('donate') }}">Donate</a></li>
+      <li><a href="{{ url_for('about') }}">About Us</a></li>
+      {% if session.get('username') %}
+        <li><a href="{{ url_for('logout') }}">Logout ({{ session['username'] }})</a></li>
+      {% else %}
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Donate Food</h1>
+    {% if error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+    <h2>Hello, {{ username }}!</h2>
+
+    <form id="donate-form" method="POST" action="{{ url_for('donate') }}">
+      <label>Upload food image:</label><br />
+      <input type="file" id="food-image" accept="image/*" required /><br /><br />
+
+      <label>Item:</label><br />
+      <input type="text" id="item" name="item" placeholder="Food item" required /><br /><br />
+
+      <label>Quantity:</label><br />
+      <input type="number" name="quantity" placeholder="Quantity" required /><br /><br />
+
+      <label>Address:</label><br />
+      <input type="text" name="address" placeholder="Your address" required /><br /><br />
+
+      <label>Use Before (date):</label><br />
+      <input type="date" name="use_before" required /><br /><br />
+
+      <!-- Hidden input to hold base64 image -->
+      <input type="hidden" name="image_data" id="image_data" />
+
+      <button type="submit">Post</button>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

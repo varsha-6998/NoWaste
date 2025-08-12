@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <nav>
+    <ul class="navbar">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('donate') }}">Donate</a></li>
+      <li><a href="{{ url_for('about') }}">About Us</a></li>
+      {% if session.get('username') %}
+        <li><a href="{{ url_for('logout') }}">Logout ({{ session['username'] }})</a></li>
+      {% else %}
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Login / Sign Up</h1>
+    {% if error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="{{ url_for('login') }}">
+      <input type="text" name="username" placeholder="Enter your name" required />
+      <button type="submit">Login / Sign Up</button>
+    </form>
+  </main>
+</body>
+</html>
