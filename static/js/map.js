@@ -31,10 +31,13 @@ const redIcon = L.icon({
 });
 
 const vehicleIcon = L.icon({
-  iconUrl: 'https://cdn-icons-png.flaticon.com/512/743/743922.png', // car icon
-  iconSize: [40, 40],
-  iconAnchor: [20, 20],
+   iconUrl: '../static/images/car.png',
+  iconSize: [64, 64],
+  iconAnchor: [32, 64],    // bottom center of icon
+  popupAnchor: [0, -64]    // popup appears above the icon
 });
+
+
 
 // Store markers globally so they can be updated later
 let userMarker = null;
