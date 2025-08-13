@@ -11,6 +11,36 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r
   attribution: '© OpenStreetMap, © CartoDB'
 }).addTo(map);
 
+// Custom icons for markers
+const blueIcon = L.icon({
+  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-blue.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+});
+
+const redIcon = L.icon({
+  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+});
+
+const vehicleIcon = L.icon({
+  iconUrl: 'https://cdn-icons-png.flaticon.com/512/743/743922.png', // car icon
+  iconSize: [40, 40],
+  iconAnchor: [20, 20],
+});
+
+// Store markers globally so they can be updated later
+let userMarker = null;
+let searchMarker = null;
+let vehicleMarker = null;
+
 // Try to get user's location and recenter
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
@@ -19,9 +49,14 @@ if (navigator.geolocation) {
       const lng = position.coords.longitude;
       map.setView([lat, lng], 15);
 
-      L.marker([lat, lng]).addTo(map)
+      // Blue user marker with custom icon
+      userMarker = L.marker([lat, lng], {icon: blueIcon}).addTo(map)
         .bindPopup("You are here")
         .openPopup();
+
+      // Add vehicle marker at user location
+      vehicleMarker = L.marker([lat, lng], {icon: vehicleIcon}).addTo(map);
+
     },
     (error) => {
       console.warn(`Geolocation failed: ${error.message}`);
@@ -33,7 +68,6 @@ if (navigator.geolocation) {
 }
 
 // Search functionality with OpenStreetMap Nominatim API
-let searchMarker;
 let searchTimeout;
 
 document.getElementById('searchBox').addEventListener('input', function(e) {
@@ -54,13 +88,14 @@ document.getElementById('searchBox').addEventListener('input', function(e) {
 
           map.setView([lat, lon], 15);
 
+          // Red search marker with custom icon
           if (searchMarker) {
             searchMarker.setLatLng([lat, lon]);
+            searchMarker.bindPopup(place.display_name).openPopup();
           } else {
-            searchMarker = L.marker([lat, lon]).addTo(map);
+            searchMarker = L.marker([lat, lon], {icon: redIcon}).addTo(map);
+            searchMarker.bindPopup(place.display_name).openPopup();
           }
-
-          searchMarker.bindPopup(place.display_name).openPopup();
         }
       })
       .catch(err => {
@@ -68,3 +103,10 @@ document.getElementById('searchBox').addEventListener('input', function(e) {
       });
   }, 500);
 });
+
+// Function to move vehicle marker along a route (call this with updated coords)
+function moveVehicle(newLat, newLng) {
+  if (vehicleMarker) {
+    vehicleMarker.setLatLng([newLat, newLng]);
+  }
+}
