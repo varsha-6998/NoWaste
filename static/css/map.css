@@ -1,9 +1,8 @@
 #map {
     height: 70vh;
     width: 70%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin: 0 auto;
+    display: block;
 }
 #searchBox {
       position: fixed;

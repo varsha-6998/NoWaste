@@ -6,9 +6,9 @@ const defaultZoom = 13;
 var map = L.map('map').setView([defaultLat, defaultLng], defaultZoom);
 
 // Add OpenStreetMap tile layer
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '© OpenStreetMap contributors'
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  maxZoom: 20,
+  attribution: '© OpenStreetMap, © CartoDB'
 }).addTo(map);
 
 // Try to get user's location and recenter
