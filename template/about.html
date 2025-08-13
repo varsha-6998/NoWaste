@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <nav>
+    <ul class="navbar">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('donate') }}">Donate</a></li>
+      <li><a href="{{ url_for('about') }}">About Us</a></li>
+      {% if session.get('username') %}
+        <li><a href="{{ url_for('logout') }}">Logout ({{ session['username'] }})</a></li>
+      {% else %}
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <main>
+    <h1>About Us</h1>
+    <p>This platform helps reduce food waste by connecting donors with people in need.</p>
+  </main>
+</body>
+</html>
